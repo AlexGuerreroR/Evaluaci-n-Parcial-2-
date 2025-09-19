@@ -1,0 +1,48 @@
+
+<div class="card">
+  <h2>Habitaciones</h2>
+ <form [formGroup]="form" (ngSubmit)="save()">
+    <input type="hidden" formControlName="habitacionId">
+    <input placeholder="Número" formControlName="numero">
+    <input placeholder="Tipo (Simple/Doble/Suite)" formControlName="tipo">
+    <input type="number" step="0.01" placeholder="Precio" formControlName="precio">
+    <label><input type="checkbox" formControlName="disponible"> Disponible</label>
+    <div class="actions">
+      <button type="submit">Guardar</button>
+      <button type="button" (click)="clear()">Nuevo</button>
+    </div>
+  </form>
+  <table>
+    <thead><tr><th>#</th><th>Tipo</th><th>Precio</th><th>Disponible</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let h of habitaciones()">
+        <td>{{h.numero}}</td>
+        <td>{{h.tipo}}</td>
+        <td>{{h.precio | number:'1.2-2'}}</td>
+        <td><span class="badge">{{h.disponible ? 'Sí' : 'No'}}</span></td>
+        <td class="actions">
+          <button (click)="edit(h)">Editar</button>
+          <button (click)="remove(h.habitacionId!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="card" style="margin-top:1rem;">
+  <h3>Consultar disponibilidad</h3>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+    <label>Desde: <input type="date" (change)="dispDesde.set($any($event.target).value)"></label>
+    <label>Hasta: <input type="date" (change)="dispHasta.set($any($event.target).value)"></label>
+    <button (click)="buscarDisponibles()">Buscar</button>
+  </div>
+  <table *ngIf="disponiblesList().length" style="margin-top:.75rem;">
+    <thead><tr><th>#</th><th>Tipo</th><th>Precio</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let h of disponiblesList()">
+        <td>{{h.numero}}</td>
+        <td>{{h.tipo}}</td>
+        <td>{{h.precio | number:'1.2-2'}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

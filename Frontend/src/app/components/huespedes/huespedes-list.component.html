@@ -1,0 +1,29 @@
+
+<div class="card">
+  <h2>Huéspedes</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <input type="hidden" formControlName="huespedId">
+    <input placeholder="Nombre" formControlName="nombre">
+    <input placeholder="Apellido" formControlName="apellido">
+    <input placeholder="Email" formControlName="email">
+    <input placeholder="Teléfono" formControlName="telefono">
+    <div class="actions">
+      <button type="submit">Guardar</button>
+      <button type="button" (click)="clear()">Nuevo</button>
+    </div>
+  </form>
+  <table>
+    <thead><tr><th>Nombre</th><th>Email</th><th>Teléfono</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let g of lista()">
+        <td>{{g.nombre}} {{g.apellido}}</td>
+        <td>{{g.email}}</td>
+        <td>{{g.telefono}}</td>
+        <td class="actions">
+          <button (click)="edit(g)">Editar</button>
+          <button (click)="remove(g.huespedId!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

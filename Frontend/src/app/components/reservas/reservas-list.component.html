@@ -1,0 +1,53 @@
+
+<div class="card">
+  <h2>Reservas</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <input type="hidden" formControlName="reservaId">
+    <label>Habitación
+      <select formControlName="habitacionId">
+        <option [ngValue]="0">-- Seleccione --</option>
+        <option *ngFor="let h of habitaciones()" [ngValue]="h.habitacionId">
+          {{h.numero}} — {{h.tipo}} (${{h.precio}})
+        </option>
+      </select>
+    </label>
+    <label>Huésped
+      <select formControlName="huespedId">
+        <option [ngValue]="0">-- Seleccione --</option>
+        <option *ngFor="let g of huespedes()" [ngValue]="g.huespedId">
+          {{g.nombre}} {{g.apellido}}
+        </option>
+      </select>
+    </label>
+    <label>Check-In <input type="date" formControlName="checkIn"></label>
+    <label>Check-Out <input type="date" formControlName="checkOut"></label>
+    <label>Estado
+      <select formControlName="estado">
+        <option value="confirmada">confirmada</option>
+        <option value="pendiente">pendiente</option>
+        <option value="cancelada">cancelada</option>
+      </select>
+    </label>
+    <div class="actions">
+      <button type="submit">Guardar</button>
+      <button type="button" (click)="clear()">Nuevo</button>
+    </div>
+  </form>
+  <table>
+    <thead><tr><th>#</th><th>Huésped</th><th>Habitación</th><th>Ingreso</th><th>Salida</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let r of reservas()">
+        <td>{{r.reservaId}}</td>
+        <td>{{r.huesped?.nombre}} {{r.huesped?.apellido}} ({{r.huespedId}})</td>
+        <td>{{r.habitacion?.numero}} - {{r.habitacion?.tipo}} ({{r.habitacionId}})</td>
+        <td>{{r.checkIn | date:'yyyy-MM-dd'}}</td>
+        <td>{{r.checkOut | date:'yyyy-MM-dd'}}</td>
+        <td><span class="badge">{{r.estado}}</span></td>
+        <td class="actions">
+          <button (click)="edit(r)">Editar</button>
+          <button (click)="remove(r.reservaId!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
